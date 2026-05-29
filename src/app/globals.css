@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-cyan: #00F0FF;
+  --color-brand-chrome: #E0E0E0;
+  --color-brand-black: #050505;
+  --color-brand-black-muted: #0a0a0a;
+
+  /* Font definitions */
+  --font-monument: "Monument Extended", "Cabinet Grotesk", sans-serif;
+  --font-cabinet: "Cabinet Grotesk", sans-serif;
+  --font-satoshi: "Satoshi", sans-serif;
+  --font-neue: "Neue Montreal", "Satoshi", sans-serif;
+
+  --font-sans: var(--font-satoshi);
+  --font-display: var(--font-cabinet);
+}
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+@layer base {
+  @font-face {
+    font-family: 'Monument Extended';
+    src: local('Monument Extended');
+    /* Placeholder - Will fallback to Cabinet Grotesk if not installed locally */
+  }
+
+  @font-face {
+    font-family: 'Neue Montreal';
+    src: local('Neue Montreal');
+    /* Placeholder - Will fallback to Satoshi if not installed locally */
+  }
+
+  html, body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-satoshi);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+/* Utilities for text effects */
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+  }
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
